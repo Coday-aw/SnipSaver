@@ -21,10 +21,10 @@ Snip-Saver is a [Next.js](https://nextjs.org) project bootstrapped with [`create
 
 ## Screenshot
 
-### Dashboard
+### Landing page
 
-![Dashboard](./public/hero.png)
-_Main dashboard showing all created code snippets with search and filter functionality_
+![Snip-Saver landing page](./public/landing-page1.png)
+_The Snip-Saver landing page_
 
 ## Getting Started
 
