@@ -1,7 +1,6 @@
-import Header from "../components/Header";
 import { SnippetsProvider } from "../components/context/SnippetContext";
-import Container from "../components/Container";
-import SideBar from "../components/Navagation/SideBar"
+import AppNav from "../components/Navagation/AppNav";
+import { Toaster } from "react-hot-toast";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -9,17 +8,19 @@ interface LayoutProps {
 
 const layout = ({ children }: LayoutProps) => {
   return (
-    <Container>
-      <SnippetsProvider>
-        <div className="flex p-2 ">
-         <SideBar/>
-          <div className="w-full px-4 rounded-lg min-w-0">
-            <Header/>
-            <div className="py-2 rounded-lg mt-2">{children}</div>
-          </div>
-        </div>
-      </SnippetsProvider>
-    </Container>
+    <SnippetsProvider>
+      <Toaster
+        position="bottom-right"
+        toastOptions={{
+          className: "!bg-white dark:!bg-slate-800 !text-slate-800 dark:!text-slate-100 !border !border-slate-200 dark:!border-slate-700 !shadow-xl",
+          duration: 3000,
+        }}
+      />
+      <AppNav />
+      <main className="max-w-screen-xl mx-auto px-4 py-8">
+        {children}
+      </main>
+    </SnippetsProvider>
   );
 };
 export default layout;

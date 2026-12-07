@@ -1,44 +1,49 @@
 import { CiMedicalClipboard } from "react-icons/ci";
+import { FiPlus } from "react-icons/fi";
 import Link from "next/link";
-import Button from "./Button";
 
 interface EmptyStateProps {
   title?: string;
-  description?: string; 
+  description?: string;
   icon?: React.ReactNode;
-  buttonText?:string;
-};
+  buttonText?: string;
+}
 
 function EmptyState({
-  title = "Welcome to Snip Saver",
-  description = "Start organizing your code snippets and boost your productivity",
+  title = "No snippets yet",
+  description = "Create your first snippet to start building your code library.",
   buttonText = "Create Snippet",
-  icon
-} : EmptyStateProps) {
-  const Icon = icon ??  <CiMedicalClipboard size={36} className="text-white" />;
+  icon,
+}: EmptyStateProps) {
+  const Icon = icon ?? <CiMedicalClipboard size={30} className="text-white" />;
+
   return (
-    <div className="flex flex-col justify-center items-center mt-40 gap-4 text-gray-500 dark:text-gray-400">
-      <div
-        className="border border-slate-300 rounded-2xl px-[50px] py-[60px] flex flex-col gap-5 justify-center items-center shadow-[0_8px_32px_rgba(0,0,0,0.3)] dark:shadow-[0_8px_32px_rgba(255,255,255,0.1)]
-         hover:shadow-[0_20px_60px_rgba(99, 102, 241, 0.15)] transition-all duration-300
-      "
-      >
-        <div className="relative flex items-center justify-center mx-auto mb-10 w-[80px] h-[80px] rounded-[20px] bg-gradient-to-br from-[#8b5cf6] to-[#06b6d4] shadow-[0_8px_32px_rgba(139,92,246,0.3)] animate-[iconFloat_3s_ease-in-out_infinite]">
+    <div className="flex flex-col justify-center items-center mt-24 gap-6">
+      <div className="flex flex-col items-center gap-4 text-center max-w-sm">
+        {/* Animated icon */}
+        <div className="relative flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-violet-500 to-cyan-500 shadow-xl shadow-violet-500/30 animate-[iconFloat_3s_ease-in-out_infinite]">
           <span
-            className="absolute top-[-4px] left-[-4px] right-[-4px] bottom-[-4px] rounded-[24px] opacity-30 blur-[8px] -z-10"
-            style={{
-              background: "linear-gradient(135deg, #8b5cf6, #06b6d4)",
-            }}
+            className="absolute inset-[-4px] rounded-[20px] opacity-20 blur-lg -z-10"
+            style={{ background: "linear-gradient(135deg, #8b5cf6, #06b6d4)" }}
           />
           {Icon}
         </div>
-        <p className="text-3xl font-bold">{title}</p>
-        <p>{description}</p>
-        <Button width="150px" height="50px" >
-          <Link href="/create">{buttonText}</Link>
-        </Button>
+
+        <div>
+          <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100">{title}</h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">{description}</p>
+        </div>
+
+        <Link
+          href="/create"
+          className="flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-r from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700 rounded-xl shadow-lg shadow-violet-500/30 hover:shadow-violet-500/50 transition-all duration-200"
+        >
+          <FiPlus size={16} />
+          {buttonText}
+        </Link>
       </div>
     </div>
   );
 }
+
 export default EmptyState;
