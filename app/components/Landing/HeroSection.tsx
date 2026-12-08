@@ -40,7 +40,7 @@ const HeroSection = () => {
 
       {/* Value proposition subtitle */}
       <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
-        Save 10x faster than bookmarking. Search critical code in <span className="font-bold text-violet-600 dark:text-violet-400">milliseconds instead of minutes</span>. Stop digging through closed PRs and old Slack threads — your personal code vault is always one search away.
+        Search critical code in <span className="font-bold text-violet-600 dark:text-violet-400">milliseconds instead of minutes</span>. Stop digging through closed PRs and old Slack threads — your personal code vault is always one search away.
       </p>
 
       {/* Dual CTA buttons */}
